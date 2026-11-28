@@ -10,10 +10,13 @@ file() {
   echo "$3  $1" | sha256sum -c - || { echo "ERROR: $1 changed upstream — wait for an update of the original repo, then rebuild" >&2; exit 1; }
 }
 
-# Civitai 2762538 / version 3361846 (12.2 GB)
-file /comfyui/models/diffusion_models/krea2_fineporn_v5_fp8.safetensors \
-  "https://civitai.com/api/download/models/3361846?fileId=3249668&token=${CIVITAI_TOKEN}" \
-  1be696a2e3730de539e17fba5e3f8ce1cdb3d5f5653708d90b2ed0d6679f5879
+# Civitai 2762538 / version 3483412 — FinePorn V7 INT8 (13.8 GB · ComfyUI's own UNETLoader reads int8)
+file /comfyui/models/diffusion_models/krea2_fineporn_v7_int8.safetensors \
+  "https://civitai.com/api/download/models/3483412?fileId=3390718&token=${CIVITAI_TOKEN}" \
+  a13132f25af67562ed8842a23a16f6a7bf2e36e320a8ccafab04303a91c4be9d
+# The v5 name points at V7: pack.json keeps asking for that name, so the same pack works on copies
+# that are not rebuilt yet (still v5) and on rebuilt ones (V7).
+ln -s krea2_fineporn_v7_int8.safetensors /comfyui/models/diffusion_models/krea2_fineporn_v5_fp8.safetensors
 
 # Krea 2 text encoder
 HF=https://huggingface.co/Comfy-Org/Krea-2/resolve/eb1eddd3983a54678545a9b2c178c5853b30f7be

@@ -2,7 +2,7 @@
 
 > 🔞 **Adult (18+) · NSFW** — part of afterdark-workers, workers for uncensored adult image and video models.
 
-A ready-to-build [RunPod Serverless](https://runpod.io?ref=qpguwapm) worker for **[Krea2 FinePorn v5](https://civitai.com/models/2762538?modelVersionId=3361846)** by [simonishere](https://civitai.com/user/simonishere), a photorealistic adult Krea 2 Turbo fine-tune. Based on the official [`runpod/worker-comfyui`](https://github.com/runpod-workers/worker-comfyui).
+A ready-to-build [RunPod Serverless](https://runpod.io?ref=qpguwapm) worker for **[Krea2 FinePorn V7](https://civitai.com/models/2762538?modelVersionId=3483412)** by [simonishere](https://civitai.com/user/simonishere), a photorealistic adult Krea 2 Turbo fine-tune. Based on the official [`runpod/worker-comfyui`](https://github.com/runpod-workers/worker-comfyui).
 
 Models are baked into the image, so a cold start does not re-download anything.
 
@@ -12,7 +12,7 @@ Models are baked into the image, so a cold start does not re-download anything.
 
 | File | Source | Size |
 |---|---|---|
-| `diffusion_models/krea2_fineporn_v5_fp8.safetensors` | [Civitai 2762538 / version 3361846](https://civitai.com/models/2762538?modelVersionId=3361846) | 12.2 GB |
+| `diffusion_models/krea2_fineporn_v7_int8.safetensors` | [Civitai 2762538 / version 3483412](https://civitai.com/models/2762538?modelVersionId=3483412) | 13.8 GB |
 | `text_encoders/qwen3vl_4b_fp8_scaled.safetensors` | [Comfy-Org/Krea-2](https://huggingface.co/Comfy-Org/Krea-2) (Krea 2 Community License) | 5.2 GB |
 | `vae/qwen_image_vae.safetensors` | [Comfy-Org/Krea-2](https://huggingface.co/Comfy-Org/Krea-2) | 0.3 GB |
 
@@ -93,7 +93,7 @@ To rebuild: commit any change to the `main` branch of your copy — RunPod build
 
 ### Model version
 
-This repo always follows the version the model's creator currently recommends. Now: **FinePorn v5, Civitai version 3361846**.
+This repo always follows the version the model's creator currently recommends. Now: **FinePorn V7 (INT8), Civitai version 3483412**.
 Each change of the build files is kept as a release (`files-…`). To stay on one, replace `latest/download` with `download/files-…` (that release's name) in both `ADD` lines of your `Dockerfile`.
 
 ## Use it
@@ -110,7 +110,7 @@ curl -X POST https://api.runpod.ai/v2/<ENDPOINT_ID>/runsync \
 
 The image comes back as base64 in `output.images[0].data`.
 
-Tips: 12 steps, CFG 1, Euler. No negative prompt. Write full sentences.
+Tips: 12 steps, CFG 1, Euler, beta scheduler, 1–2 megapixels. No negative prompt. Write full sentences — casual, everyday scenes work best.
 
 ### LoRAs
 

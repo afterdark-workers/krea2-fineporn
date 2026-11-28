@@ -4,7 +4,7 @@
  "kind": "Text To Image",
  "id": "krea2-fineporn",
  "label": "Krea 2 FinePorn",
- "note": "12 steps, CFG 1, Euler. No negative prompt. Write full sentences.",
+ "note": "12 steps, CFG 1, Euler, beta. No negative prompt. Write full sentences — casual, everyday scenes work best.",
  "sizes": [
   [
    1024,
@@ -105,7 +105,7 @@
     "steps": 12,
     "cfg": 1,
     "sampler_name": "euler",
-    "scheduler": "simple",
+    "scheduler": "beta",
     "denoise": 1
    }
   },
